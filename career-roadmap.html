@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Career Roadmap Generator — Free Personalized Plan | AI CareerKit</title>
+<meta name="description" content="Get a personalized, stage-by-stage career roadmap: skills to learn, projects to build, certifications and interview prep — free.">
+<link rel="canonical" href="https://aicareerkit.app/career-roadmap">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Career Roadmap Generator — Free Personalized Plan | AI CareerKit">
+<meta property="og:description" content="Get a personalized, stage-by-stage career roadmap: skills to learn, projects to build, certifications and interview prep — free.">
+<meta property="og:site_name" content="AI CareerKit">
+<meta property="og:image" content="/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%233454D1%22/><path d=%22M13 2 3 14h7l-1 8 10-12h-7l1-8Z%22 fill=%22white%22/></svg>">
+<link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/favicon.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit
+    </a>
+    <div class="nav-links">
+      <a href="/resume-builder">Resume Builder</a>
+      <a href="/ats-checker">ATS Checker</a>
+      <a href="/cover-letter">Cover Letter</a>
+      <a href="/interview">Interview Practice</a>
+      <a href="/pricing">Pricing</a>
+    </div>
+    <div class="nav-cta">
+      <span class="usage-pill" data-usage-pill><span class="usage-dot"></span> 3 free analyses remaining today</span>
+      <a href="/resume-builder" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+    <button class="nav-burger" id="nav-burger" aria-label="Open menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-top">
+    <a href="/" class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit</a>
+    <button class="modal-close" id="mobile-menu-close" aria-label="Close menu">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/resume-builder">AI Resume Builder</a>
+  <a href="/ats-checker">ATS Resume Checker</a>
+  <a href="/cover-letter">Cover Letter Generator</a>
+  <a href="/interview">Interview Practice</a>
+  <a href="/job-analyzer">Job Description Analyzer</a>
+  <a href="/linkedin-bio">LinkedIn Bio Generator</a>
+  <a href="/career-roadmap">Career Roadmap</a>
+  <a href="/dashboard">Dashboard</a>
+  <a href="/pricing">Pricing</a>
+  <a href="/resume-builder" class="btn btn-primary btn-block">Get Started</a>
+</div>
+<main>
+  <div class="wrap page-hero">
+    <span class="eyebrow">Career Roadmap</span>
+    <h1>Your personalized path to a new career.</h1>
+    <p>Tell us where you're starting from and where you want to go — we'll map out the stages, skills, and projects to get there.</p>
+  </div>
+  <div class="wrap"><p class="disclaimer mt-8">✦ AI-generated suggestions should be reviewed before use. Never add experience or achievements you cannot verify.</p></div>
+  <div class="wrap" style="padding-top:20px;padding-bottom:110px">
+    <div class="card" style="max-width:640px;margin:0 auto">
+      <div class="field"><label>Current education</label><input class="input" id="cr-edu" placeholder="B.Com, final year"></div>
+      <div class="field"><label>Current skills <span class="faint">(comma separated)</span></label><input class="input" id="cr-skills" placeholder="Excel, basic SQL"></div>
+      <div class="field"><label>Desired career</label><input class="input" id="cr-target" placeholder="Data Analyst"></div>
+      <div class="field-row field-row-2">
+        <div class="field"><label>Experience level</label>
+          <select class="input" id="cr-level"><option value="beginner">Beginner</option><option value="some-experience">Some experience</option><option value="career-switch">Career switch</option></select></div>
+        <div class="field"><label>Country <span class="faint">(optional)</span></label><input class="input" id="cr-country" placeholder="India"></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="cr-btn" onclick="crGenerate()">Generate My Roadmap</button>
+    </div>
+    <div id="cr-output" style="max-width:800px;margin:24px auto 0"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="/" class="brand" style="margin-bottom:12px;display:inline-flex">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit
+        </a>
+        <p class="muted" style="font-size:14px;max-width:280px;margin-top:8px">Your AI-powered career advantage. Build, analyze and improve your resume — and prepare for your next interview.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Tools</h5>
+        <a href="/resume-builder">AI Resume Builder</a>
+        <a href="/ats-checker">ATS Resume Checker</a>
+        <a href="/cover-letter">Cover Letter Generator</a>
+        <a href="/interview">Interview Practice</a>
+        <a href="/job-analyzer">Job Description Analyzer</a>
+        <a href="/linkedin-bio">LinkedIn Bio Generator</a>
+        <a href="/career-roadmap">Career Roadmap</a>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="/pricing">Pricing</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI CareerKit. All rights reserved.</span>
+      <span>Improve your resume and prepare with AI.</span>
+    </div>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/ai-mock.js"></script>
+<script src="js/ai-service.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+async function crGenerate(){
+  const v = id => document.getElementById(id).value.trim();
+  const payload = { currentEducation:v('cr-edu'), currentSkills:v('cr-skills'), desiredCareer:v('cr-target'), experienceLevel:v('cr-level'), country:v('cr-country') };
+  if(!payload.desiredCareer){ showToast('Add your desired career first', 'error'); return; }
+  const btn = document.getElementById('cr-btn');
+  const out = document.getElementById('cr-output');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Mapping your path…';
+  out.innerHTML = `<div class="loading-panel"><div class="ring"></div><p>Building your stage-by-stage roadmap…</p></div>`;
+  const d = await AIService.generateCareerRoadmap(payload);
+
+  const stageColors = ['var(--signal)','var(--gold)','var(--good)'];
+  out.innerHTML = `
+    <span class="badge badge-signal">${d.mode==='demo'?'Demo Roadmap':'AI Roadmap'}</span>
+    <h3 class="mt-16">Path to: ${escapeHtml(d.target)}</h3>
+    <div class="stack mt-16">
+      ${d.stages.map((s,i) => `
+        <div class="card" style="border-left:4px solid ${stageColors[i]}">
+          <div class="flex justify-between items-center">
+            <h4 style="font-size:15px">${escapeHtml(s.stage)}</h4>
+            <span class="badge" style="background:${stageColors[i]}22;color:${stageColors[i]}">${escapeHtml(s.duration)}</span>
+          </div>
+          <ul class="stack mt-16">${s.items.map(it=>`<li class="muted" style="font-size:14px">• ${escapeHtml(it)}</li>`).join('')}</ul>
+        </div>`).join('')}
+    </div>
+    <div class="grid grid-2 mt-16">
+      <div class="card"><h4 style="font-size:14px">Skills to Learn</h4><ul class="stack mt-16">${d.skillsToLearn.map(x=>`<li class="muted" style="font-size:14px">• ${escapeHtml(x)}</li>`).join('')}</ul></div>
+      <div class="card"><h4 style="font-size:14px">Certifications</h4><ul class="stack mt-16">${d.certifications.map(x=>`<li class="muted" style="font-size:14px">• ${escapeHtml(x)}</li>`).join('')}</ul></div>
+      <div class="card"><h4 style="font-size:14px">Projects to Build</h4><ul class="stack mt-16">${d.projects.map(x=>`<li class="muted" style="font-size:14px">• ${escapeHtml(x)}</li>`).join('')}</ul></div>
+      <div class="card"><h4 style="font-size:14px">Portfolio Ideas</h4><ul class="stack mt-16">${d.portfolioIdeas.map(x=>`<li class="muted" style="font-size:14px">• ${escapeHtml(x)}</li>`).join('')}</ul></div>
+    </div>
+    <div class="card mt-16"><h4 style="font-size:14px">Interview Preparation</h4><ul class="stack mt-16">${d.interviewPrep.map(x=>`<li class="muted" style="font-size:14px">• ${escapeHtml(x)}</li>`).join('')}</ul></div>
+    <div class="card mt-16" style="text-align:center;background:var(--signal-tint);border:none">
+      <h3 style="font-size:16px">Ready to start?</h3>
+      <a href="/resume-builder" class="btn btn-primary mt-16">Build a Resume for This Path</a>
+    </div>`;
+  btn.disabled = false; btn.textContent = 'Generate My Roadmap';
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('cr-output').innerHTML = `<div class="state-panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 19V5M4 5l4 2 4-2 4 2 4-2v14l-4 2-4-2-4 2-4-2Z"/></svg>
+    <h4>Your roadmap will appear here</h4><p>Fill in the form to generate your personalized plan.</p></div>`;
+});
+</script>
+
+</body>
+</html>

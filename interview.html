@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AI Interview Practice — Free Mock Interview Questions | AI CareerKit</title>
+<meta name="description" content="Practice HR, technical, behavioral and situational interview questions with instant AI-scored feedback. Free, no signup required.">
+<link rel="canonical" href="https://aicareerkit.app/interview-practice">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Interview Practice — Free Mock Interview Questions | AI CareerKit">
+<meta property="og:description" content="Practice HR, technical, behavioral and situational interview questions with instant AI-scored feedback. Free, no signup required.">
+<meta property="og:site_name" content="AI CareerKit">
+<meta property="og:image" content="/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%233454D1%22/><path d=%22M13 2 3 14h7l-1 8 10-12h-7l1-8Z%22 fill=%22white%22/></svg>">
+<link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/favicon.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit
+    </a>
+    <div class="nav-links">
+      <a href="/resume-builder">Resume Builder</a>
+      <a href="/ats-checker">ATS Checker</a>
+      <a href="/cover-letter">Cover Letter</a>
+      <a href="/interview" style="color:var(--ink);font-weight:700">Interview Practice</a>
+      <a href="/pricing">Pricing</a>
+    </div>
+    <div class="nav-cta">
+      <span class="usage-pill" data-usage-pill><span class="usage-dot"></span> 3 free analyses remaining today</span>
+      <a href="/resume-builder" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+    <button class="nav-burger" id="nav-burger" aria-label="Open menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-top">
+    <a href="/" class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit</a>
+    <button class="modal-close" id="mobile-menu-close" aria-label="Close menu">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/resume-builder">AI Resume Builder</a>
+  <a href="/ats-checker">ATS Resume Checker</a>
+  <a href="/cover-letter">Cover Letter Generator</a>
+  <a href="/interview">Interview Practice</a>
+  <a href="/job-analyzer">Job Description Analyzer</a>
+  <a href="/linkedin-bio">LinkedIn Bio Generator</a>
+  <a href="/career-roadmap">Career Roadmap</a>
+  <a href="/dashboard">Dashboard</a>
+  <a href="/pricing">Pricing</a>
+  <a href="/resume-builder" class="btn btn-primary btn-block">Get Started</a>
+</div>
+<main>
+  <div class="wrap page-hero">
+    <span class="eyebrow">Interview Practice</span>
+    <h1>Practice real questions. Get real feedback.</h1>
+    <p>Enter the role you're preparing for, answer AI-generated questions, and get scored, structured feedback on each answer.</p>
+  </div>
+  <div class="wrap"><p class="disclaimer mt-8">✦ AI-generated suggestions should be reviewed before use. Never add experience or achievements you cannot verify.</p></div>
+
+  <div class="wrap" style="padding-top:20px;padding-bottom:110px">
+    <div id="iv-setup" class="card" style="max-width:620px;margin:0 auto">
+      <div class="field-row field-row-2">
+        <div class="field"><label>Job title</label><input class="input" id="iv-title" placeholder="Data Analyst"></div>
+        <div class="field"><label>Company <span class="faint">(optional)</span></label><input class="input" id="iv-company" placeholder="e.g. Acme Corp"></div>
+      </div>
+      <div class="field">
+        <label>Experience level</label>
+        <select class="input" id="iv-level">
+          <option value="entry">Entry level</option>
+          <option value="mid" selected>Mid level</option>
+          <option value="senior">Senior</option>
+        </select>
+      </div>
+      <div class="field"><label>Job description <span class="faint">(optional)</span></label><textarea class="textarea" id="iv-jd" rows="4" placeholder="Paste a job description for more relevant questions…"></textarea></div>
+      <button class="btn btn-primary btn-block" id="iv-start-btn" onclick="ivStart()">Generate Interview Questions</button>
+    </div>
+
+    <div id="iv-session" class="hidden">
+      <div class="card center" style="margin-bottom:20px">
+        <div class="flex justify-between items-center">
+          <span class="badge badge-signal" id="iv-progress-badge">Question 1 of 11</span>
+          <span class="badge badge-gold" id="iv-category-badge">HR</span>
+        </div>
+        <h3 class="mt-16" id="iv-question-text" style="font-size:19px"></h3>
+      </div>
+      <div class="card">
+        <label>Your answer</label>
+        <textarea class="textarea" id="iv-answer" rows="6" placeholder="Type your answer as you would say it out loud…"></textarea>
+        <button class="btn btn-primary btn-block mt-16" id="iv-submit-btn" onclick="ivSubmitAnswer()">Submit Answer</button>
+      </div>
+      <div id="iv-feedback"></div>
+    </div>
+
+    <div id="iv-summary" class="hidden"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="/" class="brand" style="margin-bottom:12px;display:inline-flex">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit
+        </a>
+        <p class="muted" style="font-size:14px;max-width:280px;margin-top:8px">Your AI-powered career advantage. Build, analyze and improve your resume — and prepare for your next interview.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Tools</h5>
+        <a href="/resume-builder">AI Resume Builder</a>
+        <a href="/ats-checker">ATS Resume Checker</a>
+        <a href="/cover-letter">Cover Letter Generator</a>
+        <a href="/interview">Interview Practice</a>
+        <a href="/job-analyzer">Job Description Analyzer</a>
+        <a href="/linkedin-bio">LinkedIn Bio Generator</a>
+        <a href="/career-roadmap">Career Roadmap</a>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="/pricing">Pricing</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI CareerKit. All rights reserved.</span>
+      <span>Improve your resume and prepare with AI.</span>
+    </div>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/ai-mock.js"></script>
+<script src="js/ai-service.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+let ivQuestions = [];
+let ivIndex = 0;
+let ivScores = [];
+
+async function ivStart(){
+  const v = id => document.getElementById(id).value.trim();
+  const btn = document.getElementById('iv-start-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Preparing questions…';
+  const res = await AIService.generateInterviewQuestions({ jobTitle: v('iv-title') || 'this role', experienceLevel: v('iv-level'), jobDescription: v('iv-jd') });
+  ivQuestions = res.questions; ivIndex = 0; ivScores = [];
+  btn.disabled = false; btn.textContent = 'Generate Interview Questions';
+  document.getElementById('iv-setup').classList.add('hidden');
+  document.getElementById('iv-session').classList.remove('hidden');
+  ivRenderQuestion();
+}
+
+function ivRenderQuestion(){
+  const q = ivQuestions[ivIndex];
+  document.getElementById('iv-progress-badge').textContent = `Question ${ivIndex+1} of ${ivQuestions.length}`;
+  document.getElementById('iv-category-badge').textContent = q.category;
+  document.getElementById('iv-question-text').textContent = q.question;
+  document.getElementById('iv-answer').value = '';
+  document.getElementById('iv-feedback').innerHTML = '';
+  document.getElementById('iv-submit-btn').disabled = false;
+  document.getElementById('iv-submit-btn').textContent = 'Submit Answer';
+}
+
+async function ivSubmitAnswer(){
+  const answer = document.getElementById('iv-answer').value.trim();
+  if(answer.length < 5){ showToast('Write an answer first', 'error'); return; }
+  const btn = document.getElementById('iv-submit-btn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Evaluating…';
+  const q = ivQuestions[ivIndex];
+  const res = await AIService.evaluateInterviewAnswer({ question: q.question, answer });
+  ivScores.push(res.score);
+
+  document.getElementById('iv-feedback').innerHTML = `
+    <div class="card mt-16">
+      <div class="flex items-center gap-16">
+        <div id="iv-score-ring"></div>
+        <div>
+          <div class="badge ${res.score>=70?'badge-good':res.score>=45?'badge-warn':'badge-bad'}">${escapeHtml(res.confidence)} confidence</div>
+          <p class="faint mt-8">${escapeHtml(res.structure)}</p>
+        </div>
+      </div>
+      <div class="grid grid-3 mt-16">
+        <div><span class="faint">Relevance</span><strong style="display:block;margin-top:4px">${escapeHtml(res.relevance)}</strong></div>
+        <div><span class="faint">Clarity</span><strong style="display:block;margin-top:4px">${escapeHtml(res.clarity||'Review for concise wording')}</strong></div>
+        <div><span class="faint">Specificity</span><strong style="display:block;margin-top:4px">${escapeHtml(res.specificity||'Add concrete details')}</strong></div>
+      </div>
+      <h4 class="mt-16" style="font-size:14px">What you did well</h4>
+      <p class="muted mt-8" style="font-size:14px">${escapeHtml(res.didWell||'You submitted an answer that can be reviewed against the question.')}</p>
+      <h4 class="mt-16" style="font-size:14px">What you should improve</h4>
+      <ul class="stack mt-8">${res.missingPoints.map(m=>`<li class="muted" style="font-size:14px">• ${escapeHtml(m)}</li>`).join('')}</ul>
+      <p class="muted mt-16" style="font-size:14px">${escapeHtml(res.advice)}</p>
+      <div class="card mt-16" style="background:var(--signal-tint);border:none"><h4 style="font-size:14px">Better answer structure</h4><p class="muted mt-8" style="font-size:13.5px">${escapeHtml(res.betterStructure||'Use Situation → Task → Action → Result, and keep every detail truthful.')}</p></div>
+      <button class="btn btn-primary btn-block mt-16" onclick="ivNext()">${ivIndex < ivQuestions.length-1 ? 'Next Question' : 'Finish & See Summary'}</button>
+    </div>`;
+  renderScoreRing('iv-score-ring', res.score, { size: 84, stroke: 8, label: 'Score' });
+  btn.textContent = 'Answer Submitted';
+}
+
+function ivNext(){
+  ivIndex++;
+  if(ivIndex >= ivQuestions.length){ ivFinish(); return; }
+  ivRenderQuestion();
+}
+
+function ivFinish(){
+  document.getElementById('iv-session').classList.add('hidden');
+  const summary = document.getElementById('iv-summary');
+  summary.classList.remove('hidden');
+  const avg = Math.round(ivScores.reduce((a,b)=>a+b,0) / ivScores.length);
+  summary.innerHTML = `
+    <div class="card center" style="max-width:520px;margin:0 auto">
+      <span class="badge badge-signal">Session Complete</span>
+      <div class="mt-16" id="final-ring" style="display:flex;justify-content:center"></div>
+      <h3 class="mt-16">Average Interview Score</h3>
+      <p class="muted mt-8">You answered ${ivScores.length} questions across HR, technical, behavioral and situational categories.</p>
+      <div class="flex gap-12 mt-24" style="flex-wrap:wrap;justify-content:center">
+        <button class="btn btn-ghost" onclick="location.reload()">Practice Again</button>
+        <a href="/dashboard" class="btn btn-primary">View Dashboard</a>
+      </div>
+    </div>`;
+  renderScoreRing('final-ring', avg, { size: 150, label: 'Overall' });
+}
+</script>
+
+</body>
+</html>

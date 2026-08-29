@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ATS Resume Checker — Free Instant Score | AI CareerKit</title>
+<meta name="description" content="Check your resume against real ATS parsing rules. Get an instant score, missing keywords, and AI-powered improvement suggestions — free.">
+<link rel="canonical" href="https://aicareerkit.app/ats-checker">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ATS Resume Checker — Free Instant Score | AI CareerKit">
+<meta property="og:description" content="Check your resume against real ATS parsing rules. Get an instant score, missing keywords, and AI-powered improvement suggestions — free.">
+<meta property="og:site_name" content="AI CareerKit">
+<meta property="og:image" content="/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%233454D1%22/><path d=%22M13 2 3 14h7l-1 8 10-12h-7l1-8Z%22 fill=%22white%22/></svg>">
+<link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/favicon.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit
+    </a>
+    <div class="nav-links">
+      <a href="/resume-builder">Resume Builder</a>
+      <a href="/ats-checker" style="color:var(--ink);font-weight:700">ATS Checker</a>
+      <a href="/cover-letter">Cover Letter</a>
+      <a href="/interview">Interview Practice</a>
+      <a href="/pricing">Pricing</a>
+    </div>
+    <div class="nav-cta">
+      <span class="usage-pill" data-usage-pill><span class="usage-dot"></span> 3 free analyses remaining today</span>
+      <a href="/resume-builder" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+    <button class="nav-burger" id="nav-burger" aria-label="Open menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-top">
+    <a href="/" class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit</a>
+    <button class="modal-close" id="mobile-menu-close" aria-label="Close menu">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/resume-builder">AI Resume Builder</a>
+  <a href="/ats-checker">ATS Resume Checker</a>
+  <a href="/cover-letter">Cover Letter Generator</a>
+  <a href="/interview">Interview Practice</a>
+  <a href="/job-analyzer">Job Description Analyzer</a>
+  <a href="/linkedin-bio">LinkedIn Bio Generator</a>
+  <a href="/career-roadmap">Career Roadmap</a>
+  <a href="/dashboard">Dashboard</a>
+  <a href="/pricing">Pricing</a>
+  <a href="/resume-builder" class="btn btn-primary btn-block">Get Started</a>
+</div>
+<main>
+  <div class="wrap page-hero">
+    <span class="eyebrow">ATS Resume Checker</span>
+    <h1>See your resume the way a hiring system does.</h1>
+    <p>Paste your resume and a job description to get an instant ATS score, keyword gaps, and specific fixes — no signup needed.</p>
+  </div>
+  <div class="wrap"><p class="disclaimer mt-8">✦ AI-generated suggestions should be reviewed before use. Never add experience or achievements you cannot verify.</p></div>
+
+  <div class="wrap" style="padding-top:20px;padding-bottom:100px">
+    <div class="card" style="margin-bottom:18px;padding:18px 20px">
+      <div class="grid grid-3" style="gap:10px">
+        <div><span class="badge badge-signal">STEP 1</span><strong style="display:block;margin-top:8px">Upload or paste resume</strong></div>
+        <div><span class="badge badge-signal">STEP 2</span><strong style="display:block;margin-top:8px">Paste job description</strong></div>
+        <div><span class="badge badge-signal">STEP 3</span><strong style="display:block;margin-top:8px">Analyze</strong></div>
+      </div>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr;gap:24px" id="ats-layout">
+
+      <div class="card" id="ats-form-card">
+        <div class="tabbar" role="tablist">
+          <button type="button" class="active" data-tab="paste" onclick="atsSwitchTab('paste')">Paste Text</button>
+          <button type="button" data-tab="upload" onclick="atsSwitchTab('upload')">Upload File</button>
+        </div>
+
+        <div id="ats-tab-paste">
+          <div class="field">
+            <label for="resumeText">Your resume</label>
+            <textarea class="textarea" id="resumeText" placeholder="Paste your full resume text here…" rows="8"></textarea>
+          </div>
+        </div>
+
+        <div id="ats-tab-upload" class="hidden">
+          <div class="field">
+            <label>Upload resume (.txt, .pdf, .docx)</label>
+            <div class="dropzone" id="dropzone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M12 4 7 9M12 4l5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+              <p style="font-weight:600;font-size:14.5px">Drag & drop your resume, or tap to browse</p>
+              <p class="faint mt-8">TXT files can be read automatically. For PDF/DOCX, paste the text for analysis; files aren't stored permanently.</p>
+              <input type="file" id="fileInput" accept=".txt,.pdf,.docx" class="hidden">
+              <button class="btn btn-ghost btn-sm mt-16" type="button" onclick="document.getElementById('fileInput').click()">Choose File</button>
+              <p class="faint mt-16" id="fileNameLabel"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="jobDescription">Job description <span class="faint">(optional, but recommended)</span></label>
+          <textarea class="textarea" id="jobDescription" placeholder="Paste the job description to get a tailored match score…" rows="6"></textarea>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="analyzeBtn" onclick="runAtsAnalysis()">Analyze Resume</button>
+        <p class="faint center mt-16" id="usageNote"></p>
+      </div>
+
+      <div id="ats-results"></div>
+
+    </div>
+  </div>
+</main>
+
+<div class="modal-overlay" id="bullet-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 style="font-size:18px">Improve this bullet point</h3>
+        <p class="faint mt-8">AI-rewritten for stronger impact</p>
+      </div>
+      <button class="modal-close" onclick="closeModal('bullet-modal')" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="field">
+      <label>Original</label>
+      <div class="card" style="background:var(--bad-tint);border:none;padding:14px;font-size:14px" id="bullet-original"></div>
+    </div>
+    <div class="field">
+      <label>Improved</label>
+      <div class="card" style="background:var(--good-tint);border:none;padding:14px;font-size:14px" id="bullet-improved"></div>
+    </div>
+    <button class="btn btn-primary btn-block" onclick="copyImprovedBullet()">Copy Improved Version</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="/" class="brand" style="margin-bottom:12px;display:inline-flex">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit
+        </a>
+        <p class="muted" style="font-size:14px;max-width:280px;margin-top:8px">Your AI-powered career advantage. Build, analyze and improve your resume — and prepare for your next interview.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Tools</h5>
+        <a href="/resume-builder">AI Resume Builder</a>
+        <a href="/ats-checker">ATS Resume Checker</a>
+        <a href="/cover-letter">Cover Letter Generator</a>
+        <a href="/interview">Interview Practice</a>
+        <a href="/job-analyzer">Job Description Analyzer</a>
+        <a href="/linkedin-bio">LinkedIn Bio Generator</a>
+        <a href="/career-roadmap">Career Roadmap</a>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="/pricing">Pricing</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI CareerKit. All rights reserved.</span>
+      <span>Improve your resume and prepare with AI.</span>
+    </div>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/ai-mock.js"></script>
+<script src="js/ai-service.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+function atsSwitchTab(tab){
+  document.querySelectorAll('#ats-form-card .tabbar button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.getElementById('ats-tab-paste').classList.toggle('hidden', tab !== 'paste');
+  document.getElementById('ats-tab-upload').classList.toggle('hidden', tab !== 'upload');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const dz = document.getElementById('dropzone');
+  const fi = document.getElementById('fileInput');
+  ['dragover','dragenter'].forEach(evt => dz.addEventListener(evt, e => { e.preventDefault(); dz.classList.add('drag'); }));
+  ['dragleave','drop'].forEach(evt => dz.addEventListener(evt, e => { e.preventDefault(); dz.classList.remove('drag'); }));
+  dz.addEventListener('drop', e => { if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+  fi.addEventListener('change', e => { if(e.target.files[0]) handleFile(e.target.files[0]); });
+  updateUsageNote();
+});
+
+function handleFile(file){
+  document.getElementById('fileNameLabel').textContent = `Selected: ${file.name}`;
+  if(file.type === 'text/plain' || file.name.endsWith('.txt')){
+    const reader = new FileReader();
+    reader.onload = e => { document.getElementById('resumeText').value = e.target.result; atsSwitchTab('paste'); document.querySelector('[data-tab="paste"]').classList.add('active'); document.querySelector('[data-tab="upload"]').classList.remove('active'); showToast('Resume text loaded from file', 'success'); };
+    reader.readAsText(file);
+  } else {
+    showToast('For .pdf/.docx, please paste the resume text for the most accurate demo analysis.', 'default', 4000);
+  }
+}
+
+function updateUsageNote(){
+  const remaining = CareerKitUsage.remaining();
+  document.getElementById('usageNote').textContent = `${remaining} of ${FREE_DAILY_LIMIT} free analyses left today · `;
+  const link = document.createElement('a');
+  link.href = 'pricing.html'; link.textContent = 'Upgrade to Pro';
+  link.style.color = 'var(--signal)'; link.style.fontWeight = '600';
+  document.getElementById('usageNote').appendChild(link);
+}
+
+let lastAnalysis = null;
+let currentBulletList = [];
+
+async function runAtsAnalysis(){
+  const resumeText = document.getElementById('resumeText').value.trim();
+  const jobDescription = document.getElementById('jobDescription').value.trim();
+  const btn = document.getElementById('analyzeBtn');
+  const results = document.getElementById('ats-results');
+
+  if(resumeText.length < 40){
+    results.innerHTML = `<div class="state-panel error">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      <h4>Add more resume text</h4>
+      <p>Paste at least a few sentences of your resume so we can analyze it properly.</p>
+    </div>`;
+    return;
+  }
+
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Analyzing…';
+  results.innerHTML = `<div class="loading-panel"><div class="ring"></div><p>Scanning your resume against ATS parsing rules and job keywords…</p></div>`;
+
+  try{
+    const data = await AIService.analyzeResume({ resumeText, jobDescription });
+    lastAnalysis = data;
+    updateUsageNote();
+    renderAtsResults(data);
+    showToast('Analysis complete', 'success');
+  }catch(err){
+    results.innerHTML = `<div class="state-panel error">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+      <h4>Something went wrong</h4><p>Please try again in a moment.</p></div>`;
+  }finally{
+    btn.disabled = false; btn.textContent = 'Analyze Resume';
+  }
+}
+
+function renderAtsResults(data){
+  const results = document.getElementById('ats-results');
+  currentBulletList = data.weakBullets || [];
+
+  const tagList = (arr, cls) => arr.length ? arr.map(k => `<span class="tag ${cls}">${escapeHtml(k)}</span>`).join('') : '<span class="faint">None found</span>';
+
+  results.innerHTML = `
+    <div class="card" style="text-align:center;padding:32px 20px">
+      <span class="badge badge-signal">${data.mode === 'demo' ? 'Demo Analysis' : 'Live AI Analysis'}</span>
+      <div class="mt-16" id="overall-ring" style="display:flex;justify-content:center"></div>
+      <h3 style="margin-top:12px">Overall ATS Score</h3>
+      <p class="muted mt-8" style="max-width:420px;margin:8px auto 0">${escapeHtml(data.jobMatchSummary)}</p>
+    </div>
+
+    <div class="grid grid-4 mt-16">
+      <div class="card"><div id="pb-keyword"></div></div>
+      <div class="card"><div id="pb-skills"></div></div>
+      <div class="card"><div id="pb-exp"></div></div>
+      <div class="card"><div id="pb-format"></div></div>
+    </div>
+
+    <div class="card mt-16">
+      <h3 style="font-size:16px">✓ Strengths</h3>
+      <ul class="stack mt-16">${(data.strengths || []).map(s => `<li class="muted" style="font-size:14.5px">✓ ${escapeHtml(s)}</li>`).join('')}</ul>
+    </div>
+
+    <div class="grid grid-2 mt-16">
+      <div class="card">
+        <h3 style="font-size:16px">⚠ Missing Keywords</h3>
+        <div class="mt-16">${tagList(data.missingKeywords, 'tag-missing')}</div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:16px">⚠ Missing Skills</h3>
+        <div class="mt-16">${tagList(data.missingSkills, 'tag-missing')}</div>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <h3 style="font-size:16px">⚠ Weak Bullet Points &amp; Sections</h3>
+      <ul class="stack mt-16">${data.weakSections.map(s => `<li class="flex gap-12"><span class="badge badge-warn" style="flex-shrink:0">Fix</span><span class="muted" style="font-size:14.5px">${escapeHtml(s)}</span></li>`).join('')}</ul>
+    </div>
+
+    <div class="card mt-16">
+      <h3 style="font-size:16px">Improvement Suggestions</h3>
+      <ul class="stack mt-16">${data.suggestions.map(s => `<li class="flex gap-12"><span class="badge badge-signal" style="flex-shrink:0">Tip</span><span class="muted" style="font-size:14.5px">${escapeHtml(s)}</span></li>`).join('')}</ul>
+    </div>
+
+    <div class="card mt-16">
+      <h3 style="font-size:16px">Suggested Action Verbs</h3>
+      <div class="mt-16">${data.actionVerbSuggestions.map(v => `<span class="tag">${escapeHtml(v)}</span>`).join('')}</div>
+    </div>
+
+    ${data.weakBullets && data.weakBullets.length ? `
+    <div class="card mt-16">
+      <h3 style="font-size:16px">Weak Bullet Points Found</h3>
+      <p class="faint mt-8">Tap any bullet to see an AI-improved rewrite.</p>
+      <div class="stack mt-16">
+        ${data.weakBullets.map((b,i) => `<button type="button" class="btn btn-ghost" style="justify-content:flex-start;text-align:left;height:auto;padding:12px 14px;font-weight:500;font-size:13.5px" onclick="improveBulletAt(${i})">"${b.length > 90 ? b.slice(0,90)+'…' : b}"</button>`).join('')}
+      </div>
+    </div>` : ''}
+
+    <div class="card mt-16" style="text-align:center;background:var(--signal-tint);border:none">
+      <h3 style="font-size:17px">Ready to fix these issues?</h3>
+      <p class="muted mt-8">Build a clean, ATS-friendly resume from scratch with guided AI help.</p>
+      <button type="button" class="btn btn-primary mt-16" onclick="fixMyResume()">Fix My Resume</button>
+    </div>
+  `;
+
+  renderScoreRing('overall-ring', data.overallScore, { size: 140, label: 'ATS Score' });
+  renderProgressBar('pb-keyword', 'Keyword Match', data.keywordMatch);
+  renderProgressBar('pb-skills', 'Skills Match', data.skillsMatch);
+  renderProgressBar('pb-exp', 'Experience Match', data.experienceMatch);
+  renderProgressBar('pb-format', 'Formatting Score', data.formattingScore);
+}
+
+async function improveBulletAt(i){
+  const bullet = currentBulletList[i];
+  openModal('bullet-modal');
+  document.getElementById('bullet-original').textContent = bullet;
+  document.getElementById('bullet-improved').innerHTML = '<span class="spinner" style="border-top-color:var(--ink);border-color:rgba(0,0,0,.15)"></span>';
+  const res = await AIService.improveBullet({ bullet, seed: String(i) });
+  document.getElementById('bullet-improved').textContent = res.improved;
+  window._improvedBullet = res.improved;
+}
+async function fixMyResume(){
+  if(!currentBulletList.length){showToast('No weak bullet points were detected. Use the recommendations above.','default');return;}
+  const modal=document.getElementById('bullet-modal'); openModal('bullet-modal');
+  document.getElementById('bullet-original').textContent=currentBulletList.join('\n');
+  document.getElementById('bullet-improved').innerHTML='<span class="spinner" style="border-top-color:var(--ink);border-color:rgba(0,0,0,.15)"></span> Improving detected bullets…';
+  try{
+    const out=[]; for(const b of currentBulletList){const r=await AIService.improveBullet({bullet:b});out.push('• '+(r.improved||b));}
+    document.getElementById('bullet-improved').textContent=out.join('\n'); window._improvedBullet=out.join('\n');
+  }catch(e){document.getElementById('bullet-improved').textContent='Could not improve these bullets. Please try again.';}
+}
+
+function copyImprovedBullet(){ if(window._improvedBullet) copyText(window._improvedBullet); }
+</script>
+
+</body>
+</html>

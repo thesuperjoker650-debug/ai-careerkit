@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AI Resume Builder — Create an ATS-Friendly Resume Free | AI CareerKit</title>
+<meta name="description" content="Build a professional, ATS-friendly resume in minutes with guided AI help. Choose from multiple templates and download a print-ready version — free.">
+<link rel="canonical" href="https://aicareerkit.app/resume-builder">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Resume Builder — Create an ATS-Friendly Resume Free | AI CareerKit">
+<meta property="og:description" content="Build a professional, ATS-friendly resume in minutes with guided AI help. Choose from multiple templates and download a print-ready version — free.">
+<meta property="og:site_name" content="AI CareerKit">
+<meta property="og:image" content="/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%233454D1%22/><path d=%22M13 2 3 14h7l-1 8 10-12h-7l1-8Z%22 fill=%22white%22/></svg>">
+<link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/favicon.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit
+    </a>
+    <div class="nav-links">
+      <a href="/resume-builder" style="color:var(--ink);font-weight:700">Resume Builder</a>
+      <a href="/ats-checker">ATS Checker</a>
+      <a href="/cover-letter">Cover Letter</a>
+      <a href="/interview">Interview Practice</a>
+      <a href="/pricing">Pricing</a>
+    </div>
+    <div class="nav-cta">
+      <span class="usage-pill" data-usage-pill><span class="usage-dot"></span> 3 free analyses remaining today</span>
+      <a href="/resume-builder" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+    <button class="nav-burger" id="nav-burger" aria-label="Open menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-top">
+    <a href="/" class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit</a>
+    <button class="modal-close" id="mobile-menu-close" aria-label="Close menu">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/resume-builder">AI Resume Builder</a>
+  <a href="/ats-checker">ATS Resume Checker</a>
+  <a href="/cover-letter">Cover Letter Generator</a>
+  <a href="/interview">Interview Practice</a>
+  <a href="/job-analyzer">Job Description Analyzer</a>
+  <a href="/linkedin-bio">LinkedIn Bio Generator</a>
+  <a href="/career-roadmap">Career Roadmap</a>
+  <a href="/dashboard">Dashboard</a>
+  <a href="/pricing">Pricing</a>
+  <a href="/resume-builder" class="btn btn-primary btn-block">Get Started</a>
+</div>
+<main>
+  <div class="wrap page-hero">
+    <span class="eyebrow">AI Resume Builder</span>
+    <h1>Build an ATS-friendly resume, one step at a time.</h1>
+    <p>Complete the essentials, choose a template and preview your resume instantly.</p>
+  </div>
+  <div class="wrap"><p class="disclaimer mt-8">✦ AI-generated suggestions should be reviewed before use. Never add experience or achievements you cannot verify.</p></div>
+  <div class="wrap" style="padding-top:20px;padding-bottom:110px">
+    <div class="wizard-steps" aria-label="Resume progress">
+      <i class="wizard-step active" id="w1"></i><i class="wizard-step" id="w2"></i><i class="wizard-step" id="w3"></i><i class="wizard-step" id="w4"></i><i class="wizard-step" id="w5"></i><i class="wizard-step" id="w6"></i><i class="wizard-step" id="w7"></i><i class="wizard-step" id="w8"></i>
+    </div>
+    <div class="flex justify-between items-center mb-16"><span class="badge badge-signal" id="rb-step-label">Step 1 of 8 · Personal information</span><span class="usage-pill" data-usage-pill></span></div>
+    <div class="grid grid-2" style="align-items:start;gap:24px">
+      <section class="card">
+        <div id="rb-step-1">
+          <h2 style="font-size:22px">Personal information</h2><p class="muted mt-8">Keep contact details simple and professional.</p>
+          <div class="field-row field-row-2 mt-24"><div class="field"><label>Full name</label><input class="input" id="rb-name" placeholder="Aditi Sharma"></div><div class="field"><label>Email</label><input class="input" id="rb-email" placeholder="you@email.com"></div></div>
+          <div class="field-row field-row-2"><div class="field"><label>Phone</label><input class="input" id="rb-phone" placeholder="+91 98765 43210"></div><div class="field"><label>Location</label><input class="input" id="rb-location" placeholder="Srinagar, India"></div></div>
+          <div class="field"><label>Target role</label><input class="input" id="rb-role" placeholder="Frontend Developer"></div>
+        </div>
+        <div id="rb-step-2" class="hidden">
+          <h2 style="font-size:22px">Professional summary</h2><p class="muted mt-8">Write a short, factual introduction. AI can improve wording without adding claims.</p>
+          <div class="field mt-24"><textarea class="textarea" id="rb-summary" rows="7" placeholder="2–4 sentences about your background, strengths and target role…"></textarea><button class="btn btn-ghost btn-sm mt-8" type="button" onclick="rbGenerateSummary()">✨ AI improve summary</button></div>
+        </div>
+        <div id="rb-step-3" class="hidden">
+          <h2 style="font-size:22px">Experience</h2><p class="muted mt-8">Add only roles and responsibilities you can verify.</p>
+          <div id="rb-experience-list"></div><button class="btn btn-ghost btn-sm" type="button" onclick="rbAdd('experience')">+ Add experience</button>
+        </div>
+        <div id="rb-step-4" class="hidden">
+          <h2 style="font-size:22px">Education</h2><div id="rb-education-list" class="mt-24"></div><button class="btn btn-ghost btn-sm mt-8" type="button" onclick="rbAdd('education')">+ Add education</button>
+        </div>
+        <div id="rb-step-5" class="hidden">
+          <h2 style="font-size:22px">Skills</h2><p class="muted mt-8">Add relevant skills separated by commas.</p>
+          <div class="field mt-24"><label>Skills</label><input class="input" id="rb-skills" placeholder="JavaScript, Excel, Communication, SQL"></div>
+        </div>
+        <div id="rb-step-6" class="hidden">
+          <h2 style="font-size:22px">Projects</h2><div id="rb-projects-list" class="mt-24"></div><button class="btn btn-ghost btn-sm mt-8" type="button" onclick="rbAdd('projects')">+ Add project</button>
+        </div>
+        <div id="rb-step-7" class="hidden">
+          <h2 style="font-size:22px">Certifications</h2><div id="rb-certs-list" class="mt-24"></div><button class="btn btn-ghost btn-sm mt-8" type="button" onclick="rbAdd('certs')">+ Add certification</button>
+        </div>
+        <div id="rb-step-8" class="hidden">
+          <h2 style="font-size:22px">Preview settings</h2><p class="muted mt-8">Choose a template, then review the live preview.</p>
+          <div class="grid grid-3 mt-24">
+            <button class="card" id="tpl-modern" type="button" onclick="rbSelectTemplate('modern')" style="text-align:left;cursor:pointer"><strong>Modern</strong><p class="faint mt-8">Bold header, clean layout</p></button>
+            <button class="card" id="tpl-classic" type="button" onclick="rbSelectTemplate('classic')" style="text-align:left;cursor:pointer"><strong>Classic</strong><p class="faint mt-8">Traditional single column</p></button>
+            <button class="card" id="tpl-minimal" type="button" onclick="rbSelectTemplate('minimal')" style="text-align:left;cursor:pointer"><strong>Minimal</strong><p class="faint mt-8">Simple, spacious</p></button>
+          </div>
+          <div class="disclaimer mt-24">✦ Review every AI-generated suggestion before using it.</div>
+        </div>
+        <div class="flex gap-12 mt-24">
+          <button class="btn btn-ghost" id="rb-back" type="button" onclick="rbNav(-1)">Back</button>
+          <button class="btn btn-primary btn-block" id="rb-next" type="button" onclick="rbNav(1)">Continue</button>
+        </div>
+      </section>
+      <aside class="card" style="position:sticky;top:90px">
+        <div class="flex justify-between items-center"><div><span class="eyebrow">Live preview</span><h3 style="font-size:17px;margin-top:4px">Your resume</h3></div><button class="btn btn-ghost btn-sm no-print" onclick="rbPrint()">Download / Print</button></div>
+        <div id="resume-preview" class="mt-16"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="/" class="brand" style="margin-bottom:12px;display:inline-flex">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit
+        </a>
+        <p class="muted" style="font-size:14px;max-width:280px;margin-top:8px">Your AI-powered career advantage. Build, analyze and improve your resume — and prepare for your next interview.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Tools</h5>
+        <a href="/resume-builder">AI Resume Builder</a>
+        <a href="/ats-checker">ATS Resume Checker</a>
+        <a href="/cover-letter">Cover Letter Generator</a>
+        <a href="/interview">Interview Practice</a>
+        <a href="/job-analyzer">Job Description Analyzer</a>
+        <a href="/linkedin-bio">LinkedIn Bio Generator</a>
+        <a href="/career-roadmap">Career Roadmap</a>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="/pricing">Pricing</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI CareerKit. All rights reserved.</span>
+      <span>Improve your resume and prepare with AI.</span>
+    </div>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/ai-mock.js"></script>
+<script src="js/ai-service.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+let rbStep=1, rbTemplate='modern';
+const rbData={experience:[],education:[],projects:[],certs:[]};
+const labels=['Personal information','Summary','Experience','Education','Skills','Projects','Certifications','Preview'];
+function esc(s){return (s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function rbNav(dir){rbStep=Math.max(1,Math.min(8,rbStep+dir));rbShowStep();if(rbStep===8)rbRenderPreview();}
+function rbShowStep(){for(let i=1;i<=8;i++){document.getElementById('rb-step-'+i).classList.toggle('hidden',i!==rbStep);document.getElementById('w'+i).classList.toggle('active',i<=rbStep)}document.getElementById('rb-step-label').textContent=`Step ${rbStep} of 8 · ${labels[rbStep-1]}`;document.getElementById('rb-back').disabled=rbStep===1;document.getElementById('rb-next').textContent=rbStep===8?'Done':'Continue';rbRenderPreview();}
+function rbSelectTemplate(t){rbTemplate=t;['modern','classic','minimal'].forEach(k=>document.getElementById('tpl-'+k).style.borderColor=k===t?'var(--signal)':'var(--line-soft)');rbRenderPreview();}
+function rbAdd(type,data={}){const id=Date.now()+Math.random();rbData[type].push({id,...data});rbRenderEntries(type);rbRenderPreview();}
+function rbRemove(type,id){rbData[type]=rbData[type].filter(x=>x.id!==id);rbRenderEntries(type);rbRenderPreview();}
+function rbRenderEntries(type){
+ const labels={experience:['Role / company','Dates','Responsibilities or achievements'],education:['Degree / institution','Dates','Details'],projects:['Project name','Link (optional)','Description'],certs:['Certification','Issuer / date','Details']};
+ const holder=document.getElementById('rb-'+type+'-list');holder.innerHTML=rbData[type].map((x,i)=>`<div class="card" style="padding:16px;margin-bottom:12px" data-entry="${x.id}"><div class="flex justify-between items-center"><strong>${labels[type][0]} ${i+1}</strong><button type="button" class="btn btn-ghost btn-sm" onclick="rbRemove('${type}',${x.id})">Delete</button></div><div class="field mt-16"><input class="input" value="${esc(x.a||'')}" placeholder="${labels[type][0]}" oninput="rbUpdate('${type}',${x.id},'a',this.value)"></div><div class="field"><input class="input" value="${esc(x.b||'')}" placeholder="${labels[type][1]}" oninput="rbUpdate('${type}',${x.id},'b',this.value)"></div><div class="field"><textarea class="textarea" rows="3" placeholder="${labels[type][2]}" oninput="rbUpdate('${type}',${x.id},'c',this.value)">${esc(x.c||'')}</textarea>${type==='experience'?`<button type="button" class="btn btn-ghost btn-sm mt-8" onclick="rbImprove(${x.id})">✨ AI improve wording</button>`:''}</div></div>`).join('');
+}
+function rbUpdate(type,id,key,val){const x=rbData[type].find(x=>x.id===id);if(x)x[key]=val;rbRenderPreview();}
+async function rbImprove(id){const x=rbData.experience.find(x=>x.id===id);if(!x||!x.c.trim())return showToast('Add a responsibility or bullet first','error');try{const res=await AIService.improveBullet({bullet:x.c});x.c=res.improved||x.c;rbRenderEntries('experience');rbRenderPreview();showToast('Wording improved — review it before use','success')}catch(e){showToast('Could not improve this item. Please try again.','error')}}
+async function rbGenerateSummary(ev){const btn=ev?.currentTarget || document.querySelector('[onclick*="rbGenerateSummary"]');btn.disabled=true;btn.textContent='Improving…';try{const res=await AIService.generateResumeSection({section:'summary',profile:rbCollect()});document.getElementById('rb-summary').value=res.text;rbRenderPreview();showToast('Summary improved','success')}catch(e){showToast('Could not improve the summary. Please try again.','error')}finally{btn.disabled=false;btn.textContent='✨ AI improve summary'}}
+function rbCollect(){const v=id=>(document.getElementById(id)?.value||'').trim();return {fullName:v('rb-name'),email:v('rb-email'),phone:v('rb-phone'),location:v('rb-location'),targetRole:v('rb-role'),summary:v('rb-summary'),skills:v('rb-skills'),experience:rbData.experience,education:rbData.education,projects:rbData.projects,certs:rbData.certs};}
+function rbRenderPreview(){const d=rbCollect(),p=document.getElementById('resume-preview');if(!p)return;const accent=rbTemplate==='modern'?'#3454D1':'#12203D';const skills=d.skills.split(',').map(s=>s.trim()).filter(Boolean);p.innerHTML=`<div id="print-resume" style="font-family:var(--font-body);background:#fff;border:1px solid var(--line-soft);padding:22px;border-radius:10px;color:#172033"><div style="${rbTemplate==='modern'?'background:'+accent+';color:#fff;margin:-22px -22px 18px;padding:20px 22px;border-radius:10px 10px 0 0':''}"><h2 style="${rbTemplate==='modern'?'color:#fff':''};font-size:22px">${esc(d.fullName)||'Your Name'}</h2><p style="font-size:12px;margin-top:4px">${esc(d.targetRole)}</p><p style="font-size:11px;opacity:.72;margin-top:5px">${[d.email,d.phone,d.location].filter(Boolean).map(esc).join(' · ')}</p></div>${d.summary?`<section class="mt-16"><h4 style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:${accent}">Summary</h4><p style="font-size:12px;line-height:1.6;margin-top:5px">${esc(d.summary)}</p></section>`:''}${rbData.experience.length?`<section class="mt-16"><h4 style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:${accent}">Experience</h4>${rbData.experience.map(x=>`<div style="margin-top:7px"><b style="font-size:12px">${esc(x.a)}</b><span style="font-size:10px;color:#667085"> · ${esc(x.b)}</span><p style="white-space:pre-line;font-size:11.5px;line-height:1.5;margin-top:3px">${esc(x.c)}</p></div>`).join('')}</section>`:''}${rbData.education.length?`<section class="mt-16"><h4 style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:${accent}">Education</h4>${rbData.education.map(x=>`<p style="font-size:11.5px;margin-top:5px"><b>${esc(x.a)}</b> · ${esc(x.b)}<br>${esc(x.c)}</p>`).join('')}</section>`:''}${skills.length?`<section class="mt-16"><h4 style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:${accent}">Skills</h4><div class="mt-8">${skills.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div></section>`:''}${rbData.projects.length?`<section class="mt-16"><h4 style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:${accent}">Projects</h4>${rbData.projects.map(x=>`<p style="font-size:11.5px;margin-top:5px"><b>${esc(x.a)}</b> ${esc(x.b)}<br>${esc(x.c)}</p>`).join('')}</section>`:''}${rbData.certs.length?`<section class="mt-16"><h4 style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:${accent}">Certifications</h4>${rbData.certs.map(x=>`<p style="font-size:11.5px;margin-top:5px"><b>${esc(x.a)}</b> · ${esc(x.b)}<br>${esc(x.c)}</p>`).join('')}</section>`:''}</div>`;}
+function rbPrint(){const w=window.open('','_blank');if(!w){showToast('Allow pop-ups to print your resume','error');return}w.document.write(`<html><head><title>Resume — AI CareerKit</title><style>body{font-family:Arial,sans-serif;background:#fff;padding:30px;color:#172033}@page{margin:15mm}</style></head><body>${document.getElementById('print-resume')?.outerHTML||''}</body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),250);}
+document.addEventListener('DOMContentLoaded',()=>{rbAdd('experience');rbRemove('experience',rbData.experience[0].id);rbRenderEntries('experience');rbRenderEntries('education');rbRenderEntries('projects');rbRenderEntries('certs');document.querySelectorAll('#rb-step-1 input,#rb-step-2 textarea,#rb-step-5 input').forEach(el=>el.addEventListener('input',rbRenderPreview));rbSelectTemplate('modern');rbShowStep();});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LinkedIn Bio Generator — Free Headline & About Section | AI CareerKit</title>
+<meta name="description" content="Generate a professional LinkedIn headline, About section and short bio tailored to your profession and career goals — free.">
+<link rel="canonical" href="https://aicareerkit.app/linkedin-bio">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LinkedIn Bio Generator — Free Headline & About Section | AI CareerKit">
+<meta property="og:description" content="Generate a professional LinkedIn headline, About section and short bio tailored to your profession and career goals — free.">
+<meta property="og:site_name" content="AI CareerKit">
+<meta property="og:image" content="/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%233454D1%22/><path d=%22M13 2 3 14h7l-1 8 10-12h-7l1-8Z%22 fill=%22white%22/></svg>">
+<link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/favicon.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit
+    </a>
+    <div class="nav-links">
+      <a href="/resume-builder">Resume Builder</a>
+      <a href="/ats-checker">ATS Checker</a>
+      <a href="/cover-letter">Cover Letter</a>
+      <a href="/interview">Interview Practice</a>
+      <a href="/pricing">Pricing</a>
+    </div>
+    <div class="nav-cta">
+      <span class="usage-pill" data-usage-pill><span class="usage-dot"></span> 3 free analyses remaining today</span>
+      <a href="/resume-builder" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+    <button class="nav-burger" id="nav-burger" aria-label="Open menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-top">
+    <a href="/" class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit</a>
+    <button class="modal-close" id="mobile-menu-close" aria-label="Close menu">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/resume-builder">AI Resume Builder</a>
+  <a href="/ats-checker">ATS Resume Checker</a>
+  <a href="/cover-letter">Cover Letter Generator</a>
+  <a href="/interview">Interview Practice</a>
+  <a href="/job-analyzer">Job Description Analyzer</a>
+  <a href="/linkedin-bio">LinkedIn Bio Generator</a>
+  <a href="/career-roadmap">Career Roadmap</a>
+  <a href="/dashboard">Dashboard</a>
+  <a href="/pricing">Pricing</a>
+  <a href="/resume-builder" class="btn btn-primary btn-block">Get Started</a>
+</div>
+<main>
+  <div class="wrap page-hero">
+    <span class="eyebrow">LinkedIn Bio Generator</span>
+    <h1>A LinkedIn presence that sounds like you.</h1>
+    <p>Generate a headline, About section, and short bio tailored to your profession and goals.</p>
+  </div>
+  <div class="wrap"><p class="disclaimer mt-8">✦ AI-generated suggestions should be reviewed before use. Never add experience or achievements you cannot verify.</p></div>
+  <div class="wrap" style="padding-top:20px;padding-bottom:110px">
+    <div class="grid grid-2" style="align-items:flex-start;gap:24px">
+      <div class="card">
+        <div class="field-row field-row-2">
+          <div class="field"><label>Name</label><input class="input" id="li-name" placeholder="Priya Nair"></div>
+          <div class="field"><label>Profession</label><input class="input" id="li-profession" placeholder="Product Designer"></div>
+        </div>
+        <div class="field"><label>Skills <span class="faint">(comma separated)</span></label><input class="input" id="li-skills" placeholder="UX research, Figma, Prototyping"></div>
+        <div class="field"><label>Experience summary</label><textarea class="textarea" id="li-experience" rows="3" placeholder="3 years designing consumer apps for..."></textarea></div>
+        <div class="field-row field-row-2">
+          <div class="field"><label>Industry</label><input class="input" id="li-industry" placeholder="Fintech"></div>
+          <div class="field"><label>Career goal</label><input class="input" id="li-goal" placeholder="Leading a design team"></div>
+        </div>
+        <button class="btn btn-primary btn-block" id="li-btn" onclick="liGenerate()">Generate LinkedIn Bio</button>
+      </div>
+      <div class="card" id="li-output"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="/" class="brand" style="margin-bottom:12px;display:inline-flex">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit
+        </a>
+        <p class="muted" style="font-size:14px;max-width:280px;margin-top:8px">Your AI-powered career advantage. Build, analyze and improve your resume — and prepare for your next interview.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Tools</h5>
+        <a href="/resume-builder">AI Resume Builder</a>
+        <a href="/ats-checker">ATS Resume Checker</a>
+        <a href="/cover-letter">Cover Letter Generator</a>
+        <a href="/interview">Interview Practice</a>
+        <a href="/job-analyzer">Job Description Analyzer</a>
+        <a href="/linkedin-bio">LinkedIn Bio Generator</a>
+        <a href="/career-roadmap">Career Roadmap</a>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="/pricing">Pricing</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI CareerKit. All rights reserved.</span>
+      <span>Improve your resume and prepare with AI.</span>
+    </div>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/ai-mock.js"></script>
+<script src="js/ai-service.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+async function liGenerate(){
+  const v = id => document.getElementById(id).value.trim();
+  const payload = { name:v('li-name'), profession:v('li-profession'), skills:v('li-skills'), experience:v('li-experience'), industry:v('li-industry'), goal:v('li-goal') };
+  if(!payload.profession){ showToast('Add your profession first', 'error'); return; }
+  const btn = document.getElementById('li-btn');
+  const out = document.getElementById('li-output');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Generating…';
+  out.innerHTML = `<div class="loading-panel"><div class="ring"></div><p>Writing your headline and About section…</p></div>`;
+  const res = await AIService.generateLinkedInBio(payload);
+  out.innerHTML = `
+    <span class="badge badge-signal">${res.mode==='demo'?'Demo Draft':'AI Draft'}</span>
+    <div class="mt-16"><h4 style="font-size:13px" class="faint">Headline</h4>
+      <div class="card mt-8" style="background:var(--paper);padding:14px;font-weight:600;font-size:14.5px">${escapeHtml(res.headline)}</div>
+      <button class="btn btn-ghost btn-sm mt-8" onclick="copyText(window._liHeadline,'Headline copied')">Copy</button></div>
+    <div class="mt-24"><h4 style="font-size:13px" class="faint">About</h4>
+      <div class="card mt-8" style="background:var(--paper);padding:14px;white-space:pre-line;font-size:14px;line-height:1.6">${escapeHtml(res.about)}</div>
+      <button class="btn btn-ghost btn-sm mt-8" onclick="copyText(window._liAbout,'About section copied')">Copy</button></div>
+    <div class="mt-24"><h4 style="font-size:13px" class="faint">Short Bio</h4>
+      <div class="card mt-8" style="background:var(--paper);padding:14px;font-size:14px">${escapeHtml(res.shortBio)}</div>
+      <button class="btn btn-ghost btn-sm mt-8" onclick="copyText(window._liShort,'Short bio copied')">Copy</button></div>
+    <button class="btn btn-primary btn-block mt-24" onclick="liGenerate()">Regenerate</button>`;
+  window._liHeadline = res.headline; window._liAbout = res.about; window._liShort = res.shortBio;
+  btn.disabled = false; btn.textContent = 'Generate LinkedIn Bio';
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('li-output').innerHTML = `<div class="state-panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+    <h4>Your bio will appear here</h4><p>Fill in the form to generate your first draft.</p></div>`;
+});
+</script>
+
+</body>
+</html>

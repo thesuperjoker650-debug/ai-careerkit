@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Job Description Analyzer — Free AI Breakdown | AI CareerKit</title>
+<meta name="description" content="Paste any job description and instantly see required skills, experience level, education, red flags and likely interview topics.">
+<link rel="canonical" href="https://aicareerkit.app/job-analyzer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Job Description Analyzer — Free AI Breakdown | AI CareerKit">
+<meta property="og:description" content="Paste any job description and instantly see required skills, experience level, education, red flags and likely interview topics.">
+<meta property="og:site_name" content="AI CareerKit">
+<meta property="og:image" content="/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%233454D1%22/><path d=%22M13 2 3 14h7l-1 8 10-12h-7l1-8Z%22 fill=%22white%22/></svg>">
+<link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/favicon.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit
+    </a>
+    <div class="nav-links">
+      <a href="/resume-builder">Resume Builder</a>
+      <a href="/ats-checker">ATS Checker</a>
+      <a href="/cover-letter">Cover Letter</a>
+      <a href="/interview">Interview Practice</a>
+      <a href="/pricing">Pricing</a>
+    </div>
+    <div class="nav-cta">
+      <span class="usage-pill" data-usage-pill><span class="usage-dot"></span> 3 free analyses remaining today</span>
+      <a href="/resume-builder" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+    <button class="nav-burger" id="nav-burger" aria-label="Open menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-top">
+    <a href="/" class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit</a>
+    <button class="modal-close" id="mobile-menu-close" aria-label="Close menu">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/resume-builder">AI Resume Builder</a>
+  <a href="/ats-checker">ATS Resume Checker</a>
+  <a href="/cover-letter">Cover Letter Generator</a>
+  <a href="/interview">Interview Practice</a>
+  <a href="/job-analyzer">Job Description Analyzer</a>
+  <a href="/linkedin-bio">LinkedIn Bio Generator</a>
+  <a href="/career-roadmap">Career Roadmap</a>
+  <a href="/dashboard">Dashboard</a>
+  <a href="/pricing">Pricing</a>
+  <a href="/resume-builder" class="btn btn-primary btn-block">Get Started</a>
+</div>
+<main>
+  <div class="wrap page-hero">
+    <span class="eyebrow">Job Description Analyzer</span>
+    <h1>Decode any job post in seconds.</h1>
+    <p>Paste a job description to see the required skills, experience level, red flags, and likely interview topics.</p>
+  </div>
+  <div class="wrap"><p class="disclaimer mt-8">✦ AI-generated suggestions should be reviewed before use. Never add experience or achievements you cannot verify.</p></div>
+  <div class="wrap" style="padding-top:20px;padding-bottom:110px">
+    <div class="card" style="max-width:720px;margin:0 auto">
+      <div class="field"><label>Job description</label><textarea class="textarea" id="jd-input" rows="9" placeholder="Paste the full job description here…"></textarea></div>
+      <div class="field"><label>Your resume <span class="faint">(optional — compare your match)</span></label><textarea class="textarea" id="jd-resume" rows="6" placeholder="Paste your resume text here…"></textarea></div>
+      <button class="btn btn-primary btn-block" id="jd-btn" onclick="jdAnalyze()">Analyze Job Description</button>
+    </div>
+    <div id="jd-results" style="max-width:720px;margin:20px auto 0"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="/" class="brand" style="margin-bottom:12px;display:inline-flex">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit
+        </a>
+        <p class="muted" style="font-size:14px;max-width:280px;margin-top:8px">Your AI-powered career advantage. Build, analyze and improve your resume — and prepare for your next interview.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Tools</h5>
+        <a href="/resume-builder">AI Resume Builder</a>
+        <a href="/ats-checker">ATS Resume Checker</a>
+        <a href="/cover-letter">Cover Letter Generator</a>
+        <a href="/interview">Interview Practice</a>
+        <a href="/job-analyzer">Job Description Analyzer</a>
+        <a href="/linkedin-bio">LinkedIn Bio Generator</a>
+        <a href="/career-roadmap">Career Roadmap</a>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="/pricing">Pricing</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI CareerKit. All rights reserved.</span>
+      <span>Improve your resume and prepare with AI.</span>
+    </div>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/ai-mock.js"></script>
+<script src="js/ai-service.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+async function jdAnalyze(){
+  const text = document.getElementById('jd-input').value.trim();
+  if(text.length < 40){ showToast('Paste a fuller job description', 'error'); return; }
+  const btn = document.getElementById('jd-btn');
+  const out = document.getElementById('jd-results');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Analyzing…';
+  out.innerHTML = `<div class="loading-panel"><div class="ring"></div><p>Breaking down requirements, skills and red flags…</p></div>`;
+  let d;
+  try {
+    const resume = document.getElementById('jd-resume').value.trim();
+    d = await AIService.analyzeJobDescription({ jobDescription: text, resumeText: resume });
+  } catch(err) {
+    out.innerHTML = `<div class="state-panel error"><h4>Something went wrong</h4><p>Please try again. No information was saved.</p></div>`;
+    btn.disabled = false; btn.textContent = 'Analyze Job Description'; return;
+  }
+
+  const tags = (arr) => arr.length ? arr.map(k=>`<span class="tag">${k}</span>`).join('') : '<span class="faint">None found</span>';
+  out.innerHTML = `
+    <span class="badge badge-signal">${d.mode==='demo'?'Demo Analysis':'Live AI Analysis'}</span>
+    <div class="card mt-16"><h3 style="font-size:15px">JOB SNAPSHOT</h3><div class="grid grid-3 mt-16"><div><span class="faint">Role</span><strong style="display:block;margin-top:5px">${d.jobSnapshot?.role||'Not specified'}</strong></div><div><span class="faint">Experience</span><strong style="display:block;margin-top:5px">${escapeHtml(d.experienceRequired)}</strong></div><div><span class="faint">Location / Work type</span><strong style="display:block;margin-top:5px">${d.jobSnapshot?.location||'Not specified'} · ${d.jobSnapshot?.workType||'Not specified'}</strong></div></div></div>
+    <div class="grid grid-2 mt-16">
+      <div class="card"><h3 style="font-size:15px">KEY SKILLS — Required</h3><div class="mt-16">${tags(d.requiredSkills)}</div></div>
+      <div class="card"><h3 style="font-size:15px">KEY SKILLS — Preferred</h3><div class="mt-16">${tags(d.preferredSkills)}</div></div>
+    </div>
+    <div class="grid grid-3 mt-16">
+      <div class="card"><h3 style="font-size:13px" class="faint">Experience Required</h3><p class="mt-8" style="font-weight:600">${escapeHtml(d.experienceRequired)}</p></div>
+      <div class="card"><h3 style="font-size:13px" class="faint">Education</h3><p class="mt-8" style="font-weight:600">${d.education.join(', ')}</p></div>
+      <div class="card"><h3 style="font-size:13px" class="faint">Salary Mentioned</h3><p class="mt-8" style="font-weight:600">${escapeHtml(d.salary)}</p></div>
+    </div>
+    <div class="card mt-16"><h3 style="font-size:15px">RESPONSIBILITIES</h3><ul class="stack mt-16">${d.responsibilities.map(r=>`<li class="muted" style="font-size:14px">• ${r}</li>`).join('')}</ul></div>
+    <div class="card mt-16"><h3 style="font-size:15px">Key Keywords</h3><div class="mt-16">${tags(d.keywords)}</div></div>
+    <div class="card mt-16"><h3 style="font-size:15px">Red Flags to Watch</h3><ul class="stack mt-16">${d.redFlags.map(r=>`<li class="flex gap-12"><span class="badge badge-warn">!</span><span class="muted" style="font-size:14px">${r}</span></li>`).join('')}</ul></div>
+    <div class="card mt-16"><h3 style="font-size:15px">Ideal Candidate Profile</h3><p class="muted mt-8" style="font-size:14.5px">${escapeHtml(d.candidateProfile)}</p></div>
+    <div class="card mt-16"><h3 style="font-size:15px">Likely Interview Topics</h3><div class="mt-16">${tags(d.likelyInterviewTopics)}</div></div>
+    ${d.resumeMatch ? `<div class="card mt-16"><h3 style="font-size:15px">Resume Match</h3><div class="mt-16"><div class="pbar-row"><span>Overall match</span><b>${d.resumeMatch}%</b></div><div class="pbar"><div class="pbar-fill" style="width:${d.resumeMatch}%"></div></div><p class="muted mt-8" style="font-size:13px">Based only on the resume text you provided.</p></div>` : ''}
+    <div class="card mt-16" style="text-align:center;background:var(--signal-tint);border:none">
+      <h3 style="font-size:16px">Tailor your resume to this role</h3>
+      <a href="/ats-checker" class="btn btn-primary mt-16">Check My Resume Against This</a>
+    </div>`;
+  btn.disabled = false; btn.textContent = 'Analyze Job Description';
+}
+</script>
+
+</body>
+</html>

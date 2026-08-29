@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Dashboard | AI CareerKit</title>
+<meta name="description" content="Track your resume score, saved resumes, interview practice history and career roadmap progress.">
+<link rel="canonical" href="https://aicareerkit.app/dashboard">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dashboard | AI CareerKit">
+<meta property="og:description" content="Track your resume score, saved resumes, interview practice history and career roadmap progress.">
+<meta property="og:site_name" content="AI CareerKit">
+<meta property="og:image" content="/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=%2224%22 height=%2224%22 rx=%226%22 fill=%22%233454D1%22/><path d=%22M13 2 3 14h7l-1 8 10-12h-7l1-8Z%22 fill=%22white%22/></svg>">
+<link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="apple-touch-icon" href="/assets/favicon.svg">
+</head>
+<body>
+<nav class="site-nav">
+  <div class="wrap">
+    <a href="/" class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit
+    </a>
+    <div class="nav-links">
+      <a href="/resume-builder">Resume Builder</a>
+      <a href="/ats-checker">ATS Checker</a>
+      <a href="/cover-letter">Cover Letter</a>
+      <a href="/interview">Interview Practice</a>
+      <a href="/pricing">Pricing</a>
+    </div>
+    <div class="nav-cta">
+      <span class="usage-pill" data-usage-pill><span class="usage-dot"></span> 3 free analyses remaining today</span>
+      <a href="/resume-builder" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+    <button class="nav-burger" id="nav-burger" aria-label="Open menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-top">
+    <a href="/" class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit</a>
+    <button class="modal-close" id="mobile-menu-close" aria-label="Close menu">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <a href="/">Home</a>
+  <a href="/resume-builder">AI Resume Builder</a>
+  <a href="/ats-checker">ATS Resume Checker</a>
+  <a href="/cover-letter">Cover Letter Generator</a>
+  <a href="/interview">Interview Practice</a>
+  <a href="/job-analyzer">Job Description Analyzer</a>
+  <a href="/linkedin-bio">LinkedIn Bio Generator</a>
+  <a href="/career-roadmap">Career Roadmap</a>
+  <a href="/dashboard">Dashboard</a>
+  <a href="/pricing">Pricing</a>
+  <a href="/resume-builder" class="btn btn-primary btn-block">Get Started</a>
+</div>
+<main>
+  <div class="wrap page-hero">
+    <span class="eyebrow">Dashboard</span>
+    <h1>Your career progress, in one place.</h1>
+    <p>A snapshot of your resume score, recent activity, and practice history. <span class="faint">(Demo data shown — sign in to see your real activity once accounts are enabled.)</span></p>
+  </div>
+
+  <div class="wrap" style="padding-top:20px;padding-bottom:80px">
+    <div class="grid grid-4">
+      <div class="card center"><span class="faint">Resume Score</span><div class="mt-16" id="d-ring-1" style="display:flex;justify-content:center"></div></div>
+      <div class="card"><span class="faint">Saved Resumes</span><h2 class="mt-16" style="font-size:32px">1<span style="font-size:15px;color:var(--ink-faint)"> / 1 (Free)</span></h2><a href="/resume-builder" class="btn btn-ghost btn-sm mt-16">Manage</a></div>
+      <div class="card"><span class="faint">Interview Sessions</span><h2 class="mt-16" style="font-size:32px">3</h2><a href="/interview" class="btn btn-ghost btn-sm mt-16">Practice More</a></div>
+      <div class="card"><span class="faint">Analyses Used Today</span><h2 class="mt-16" style="font-size:32px" id="d-usage">–</h2><a href="/pricing" class="btn btn-ghost btn-sm mt-16">Upgrade</a></div>
+    </div>
+
+    <div class="grid grid-2 mt-24">
+      <div class="card">
+        <h3 style="font-size:16px">Recent Analyses</h3>
+        <ul class="stack mt-16">
+          <li class="flex justify-between items-center"><span style="font-size:14px">ATS Check — "Frontend Developer @ Acme"</span><span class="badge badge-good">82</span></li>
+          <li class="flex justify-between items-center"><span style="font-size:14px">ATS Check — "Marketing Intern"</span><span class="badge badge-warn">61</span></li>
+          <li class="flex justify-between items-center"><span style="font-size:14px">Job Analysis — "Data Analyst @ Northwind"</span><span class="badge badge-signal">Viewed</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="font-size:16px">Interview Practice History</h3>
+        <ul class="stack mt-16">
+          <li class="flex justify-between items-center"><span style="font-size:14px">Behavioral round — 11 questions</span><span class="badge badge-good">76</span></li>
+          <li class="flex justify-between items-center"><span style="font-size:14px">Technical round — 8 questions</span><span class="badge badge-warn">58</span></li>
+          <li class="flex justify-between items-center"><span style="font-size:14px">HR round — 5 questions</span><span class="badge badge-good">84</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mt-24">
+      <h3 style="font-size:16px">Career Roadmap</h3>
+      <p class="muted mt-8" style="font-size:14px">Path to: Data Analyst</p>
+      <div class="pbar mt-16"><div class="pbar-fill" style="width:35%"></div></div>
+      <p class="faint mt-8">Stage 1 of 3 — Beginner</p>
+      <a href="/career-roadmap" class="btn btn-ghost btn-sm mt-16">View Full Roadmap</a>
+    </div>
+
+    <div class="card mt-24" style="text-align:center;background:var(--gold-tint);border:none">
+      <span class="badge badge-gold">Free Plan</span>
+      <h3 class="mt-16">Unlock unlimited analyses with Pro</h3>
+      <p class="muted mt-8">₹99/month — unlimited resume checks, interview practice, and premium templates.</p>
+      <a href="/pricing" class="btn btn-gold mt-16">See Pro Plans</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="/" class="brand" style="margin-bottom:12px;display:inline-flex">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span> AI CareerKit
+        </a>
+        <p class="muted" style="font-size:14px;max-width:280px;margin-top:8px">Your AI-powered career advantage. Build, analyze and improve your resume — and prepare for your next interview.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Tools</h5>
+        <a href="/resume-builder">AI Resume Builder</a>
+        <a href="/ats-checker">ATS Resume Checker</a>
+        <a href="/cover-letter">Cover Letter Generator</a>
+        <a href="/interview">Interview Practice</a>
+        <a href="/job-analyzer">Job Description Analyzer</a>
+        <a href="/linkedin-bio">LinkedIn Bio Generator</a>
+        <a href="/career-roadmap">Career Roadmap</a>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <a href="/pricing">Pricing</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AI CareerKit. All rights reserved.</span>
+      <span>Improve your resume and prepare with AI.</span>
+    </div>
+  </div>
+</footer>
+<script src="js/config.js"></script>
+<script src="js/ai-mock.js"></script>
+<script src="js/ai-service.js"></script>
+<script src="js/main.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderScoreRing('d-ring-1', 74, { size: 96, stroke: 9, label: 'Latest' });
+  document.getElementById('d-usage').textContent = `${CareerKitUsage.get()} / ${FREE_DAILY_LIMIT}`;
+});
+</script>
+
+</body>
+</html>
